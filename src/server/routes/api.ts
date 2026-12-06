@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { context, reddit, redis } from '@devvit/web/server';
 import { dayKeyFor } from '../../shared/daily';
-import { dayOfPost, serverSecret } from '../core/post';
+import { dayOfPost, latestPostUrl, serverSecret } from '../core/post';
 import type { BagSellRequest, ClaimRequest, ErrorResponse, SearchRequest } from '../../shared/api';
 import { CONFIG } from '../../shared/config';
 import { Game } from '../core/game';
@@ -23,7 +23,7 @@ api.use('*', async (c, next) => {
   if (!game.hasSecret) game.useSecret(await serverSecret());
   const day = await lockedDay();
   if (!day) return next();
-  if (c.req.path.endsWith('/init')) return c.json({ status: 'locked', postDay: day, today: dayKeyFor(new Date()) });
+  if (c.req.path.endsWith('/init')) return c.json({ status: 'locked', postDay: day, today: dayKeyFor(new Date()), todayUrl: (await latestPostUrl()) ?? `https://www.reddit.com/r/${context.subredditName}` });
   return c.json(fail('This hunt has ended. Play today’s Hidden Hoard post!'), 410);
 });
 

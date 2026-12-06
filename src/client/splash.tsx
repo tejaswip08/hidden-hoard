@@ -5,7 +5,7 @@
  */
 import { createRoot } from 'react-dom/client';
 import { useEffect, useState, type CSSProperties } from 'react';
-import { requestExpandedMode } from '@devvit/web/client';
+import { navigateTo, requestExpandedMode } from '@devvit/web/client';
 import '@fontsource/fredoka/500.css';
 import '@fontsource/fredoka/600.css';
 import '@fontsource/fredoka/700.css';
@@ -14,7 +14,7 @@ import { TreasureArt } from './ui/TreasureArt';
 import { Logo as HHLogo } from './ui/Logo';
 import type { InitResponse } from '../shared/api';
 
-type Locked = { status: 'locked'; postDay: string };
+type Locked = { status: 'locked'; postDay: string; todayUrl?: string };
 const BG = `${import.meta.env.BASE_URL}splash/forest.jpg`;
 
 /** drifting fireflies: fixed pseudo-random layout so the card looks the same every load */
@@ -74,7 +74,8 @@ function Splash() {
       <Logo />
       <div className="sp-medal sp-medal-locked"><span className="sp-lock">🔒</span></div>
       <h2 className="sp-ended">This hunt has ended</h2>
-      <p className="sp-note">Each treasure can only be hunted on its own day.<br />Find <b>today’s</b> Hidden Hoard post to play!</p>
+      <p className="sp-note">Each treasure can only be hunted on its own day.<br />A new treasure is waiting today.</p>
+      {d.todayUrl && <button className="sp-play" onClick={() => navigateTo(d.todayUrl!)}>▶ Play today’s hunt</button>}
     </Scene>
   );
 

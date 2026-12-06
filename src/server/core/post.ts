@@ -17,6 +17,12 @@ export const serverSecret = async () => {
 /** which day a hunt post belongs to (a post only plays on its own day) */
 export const postDayKey = (postId: string) => `post-day:${postId}`;
 
+/** the newest daily post, so an ended post can send players straight to today's hunt */
+export const LATEST_POST = 'latest-post';
+export const latestPostUrl = async (): Promise<string | null> => {
+  try { const v = await redis.get(LATEST_POST); return v ? (JSON.parse(v) as { url: string }).url : null; } catch { return null; }
+};
+
 export const createDailyPost = async (dayKey = dayKeyFor(new Date())) => {
   const { treasure } = dailyContent(dayKey, await serverSecret());
   const post = await reddit.submitCustomPost({
@@ -25,6 +31,7 @@ export const createDailyPost = async (dayKey = dayKeyFor(new Date())) => {
     postData: { dayKey },
   });
   await redis.set(postDayKey(post.id), dayKey);
+  await redis.set(LATEST_POST, JSON.stringify({ dayKey, url: `https://www.reddit.com${post.permalink}` }));
   return post;
 };
 

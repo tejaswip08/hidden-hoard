@@ -1,3 +1,4 @@
+import { navigateTo } from '@devvit/web/client';
 import { Loading } from './Loading';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CONFIG } from '../../shared/config';
@@ -55,6 +56,7 @@ export const App = () => {
   };
   /** a past day's post (or today's ended while open): the game is locked, only today's post plays */
   const [locked, setLocked] = useState<string | null>(null);
+  const [lockedUrl, setLockedUrl] = useState<string | null>(null);
   useEffect(() => {
     const on = () => setLocked((l) => l ?? (dayRef.current || 'past'));
     window.addEventListener('hh-locked', on);
@@ -126,8 +128,8 @@ export const App = () => {
     world.onHouseState = (inside) => { setInsideHouse(inside); setHouseBusy(false); api.setSleeping(inside).catch(() => {}); };
     Promise.all([world.load(setProgress), api.init()])
       .then(([, d]) => {
-        const lk = d as unknown as { status?: string; postDay?: string };
-        if (lk.status === 'locked') { setLocked(lk.postDay ?? 'past'); setPhase('briefing'); return; }
+        const lk = d as unknown as { status?: string; postDay?: string; todayUrl?: string };
+        if (lk.status === 'locked') { setLocked(lk.postDay ?? 'past'); setLockedUrl(lk.todayUrl ?? null); setPhase('briefing'); return; }
         // the day ends at UTC midnight: lock this post then too
         window.setTimeout(() => setLocked(d.dayKey), d.msUntilNextDay + 1000);
         clock.current = { offset: d.serverNow - Date.now(), loadedAt: Date.now() };
@@ -393,7 +395,8 @@ export const App = () => {
             <div className="locked-icon" aria-hidden="true">🔒</div>
             <p className="locked-eyebrow">Hidden Hoard · {locked}</p>
             <h2>This hunt has ended</h2>
-            <p>Each day’s treasure can only be hunted on its own day. Find <b>today’s</b> Hidden Hoard post in the subreddit to play!</p>
+            <p>Each day’s treasure can only be hunted on its own day. A new treasure is waiting today.</p>
+            {lockedUrl && <button className="btn primary locked-play" onClick={() => navigateTo(lockedUrl)}>▶ Play today’s hunt</button>}
           </div>
         </div>
       )}

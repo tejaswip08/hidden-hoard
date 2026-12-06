@@ -74,6 +74,7 @@ const localApi = (): Plugin => {
         let out: unknown;
         if (path === '/api/reset') { game = new Game(demo()); out = { ok: true }; }
         else if (path === '/api/dev/reset') out = await game.reset(user);
+        else if (path === '/api/init' && String(req.headers.referer).includes('locked')) out = { status: 'locked', postDay: '2026-12-05', today: '2026-12-06', todayUrl: 'https://www.reddit.com/r/HiddenHoard' };
         else if (path === '/api/init') out = await game.init(user);
         else if (path === '/api/hunt/share') { const r = await game.shareText(user); if ('error' in r) { res.statusCode = 400; out = { status: 'error', message: r.error }; } else { console.log('[share comment]\n' + r.text); await game.markShared(user); out = { ok: true }; } }
         else if (path === '/api/hunt/start') out = await game.start(user);
