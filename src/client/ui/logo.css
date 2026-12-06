@@ -1,0 +1,7 @@
+svg.hh-logo { display: block; width: 100%; max-width: 100%; height: auto; fill: initial; stroke: initial; stroke-width: initial; overflow: visible; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55)); }
+.hh-logo text { stroke-linejoin: round; }
+.hh-logo-gem { animation: hh-gem 3s ease-in-out infinite; transform-origin: 0 0; }
+@keyframes hh-gem { 50% { transform: scale(1.08) rotate(-4deg); filter: brightness(1.25); } }
+.hh-logo-twinkle { animation: hh-twinkle 2.6s ease-in-out infinite; opacity: 0; transform-box: view-box; }
+@keyframes hh-twinkle { 0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) { .hh-logo * { animation: none !important; } .hh-logo-twinkle { opacity: 0.8; } }

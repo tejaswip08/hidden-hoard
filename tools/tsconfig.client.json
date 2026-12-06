@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../dist/types/client",
+    "tsBuildInfoFile": "../dist/types/client/tsconfig.tsbuildinfo",
+    "customConditions": ["browser"],
+    "rootDir": "../src/client",
+    "jsx": "react-jsx",
+    "types": ["vite/client"]
+  },
+  "include": ["../src/client/**/*"],
+  "references": [{ "path": "./tsconfig.shared.json" }]
+}

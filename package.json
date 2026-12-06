@@ -1,0 +1,49 @@
+{
+  "private": true,
+  "name": "hiddenhoard",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "devvit playtest",
+    "deploy": "npm run test:types && devvit upload",
+    "launch": "npm run deploy && devvit publish",
+    "login": "devvit login",
+    "test:types": "tsc --build",
+    "test:unit": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test \"src/**/*.test.ts\"",
+    "assets": "node tools/gen_layout.mjs && /Applications/Blender.app/Contents/MacOS/Blender -b -P tools/blender/build_world.py && /Applications/Blender.app/Contents/MacOS/Blender -b -P tools/blender/prepare_hero.py && npm run compress",
+    "assets:hero": "/Applications/Blender.app/Contents/MacOS/Blender -b -P tools/blender/build_hero.py",
+    "preview": "vite --config vite.local.config.ts",
+    "assets:world": "/Applications/Blender.app/Contents/MacOS/Blender -b -P tools/blender/build_assets.py",
+    "compress": "node tools/compress-glb.mjs --size 1024 public/models/adventurer.glb && node tools/compress-glb.mjs --size 512 public/models/terrain.glb public/models/props.glb public/models/treasures.glb",
+    "assets:environment": "/Applications/Blender.app/Contents/MacOS/Blender -b -P tools/blender/build_world.py -- --environment-only && node tools/compress-glb.mjs --size 512 public/models/terrain.glb public/models/props.glb"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@devvit/start": "0.15.4",
+    "@devvit/web": "0.15.4",
+    "@fontsource/fredoka": "^5.3.0",
+    "@hono/node-server": "2.1.6",
+    "devvit": "0.15.4",
+    "hono": "4.13.17",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "0.187.0",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
+    "typescript": "6.0.3",
+    "vite": "8.3.7"
+  },
+  "license": "BSD-3-Clause"
+}

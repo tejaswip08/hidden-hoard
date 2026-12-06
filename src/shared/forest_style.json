@@ -1,0 +1,2742 @@
+{
+  "zones": [
+    {
+      "name": "Blossom grove",
+      "p": [
+        -18,
+        -5
+      ],
+      "r": [
+        14,
+        17
+      ],
+      "v": 5,
+      "colors": [
+        "#CB548C",
+        "#E47CA0",
+        "#B7437E"
+      ]
+    },
+    {
+      "name": "Amber woodland",
+      "p": [
+        6,
+        -21
+      ],
+      "r": [
+        15,
+        13
+      ],
+      "v": 6,
+      "colors": [
+        "#CF7939",
+        "#D69743",
+        "#BE6240"
+      ]
+    },
+    {
+      "name": "Golden cottage grove",
+      "p": [
+        37,
+        -10
+      ],
+      "r": [
+        13,
+        16
+      ],
+      "v": 7,
+      "colors": [
+        "#C5B142",
+        "#D6BC53",
+        "#B49B36"
+      ]
+    },
+    {
+      "name": "Coral river bend",
+      "p": [
+        13,
+        18
+      ],
+      "r": [
+        10,
+        9
+      ],
+      "v": 6,
+      "colors": [
+        "#C7544D",
+        "#D97059",
+        "#B94651"
+      ]
+    },
+    {
+      "name": "Jade creek",
+      "p": [
+        -28,
+        22
+      ],
+      "r": [
+        8,
+        10
+      ],
+      "v": 8,
+      "colors": [
+        "#418D87",
+        "#3A7A7B",
+        "#519C91"
+      ]
+    }
+  ],
+  "trees": [
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 4,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 2,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 2,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 4,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 2,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 6,
+      "c": "#D69743",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#CF7939",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#BE6240",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 2,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 6,
+      "c": "#CF7939",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 0,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 7,
+      "c": "#C5B142",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 5,
+      "c": "#E47CA0",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#B7437E",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#E47CA0",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 6,
+      "c": "#D69743",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#BE6240",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#BE6240",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#CF7939",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#D69743",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 4,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 7,
+      "c": "#B49B36",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#C5B142",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 5,
+      "c": "#B7437E",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#CB548C",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 6,
+      "c": "#BE6240",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#D69743",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#D69743",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#CF7939",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#D69743",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 7,
+      "c": "#C5B142",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#C5B142",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 5,
+      "c": "#CB548C",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#B7437E",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#E47CA0",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#CB548C",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 6,
+      "c": "#BE6240",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#CF7939",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#CF7939",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 2,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 7,
+      "c": "#C5B142",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#C5B142",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#D6BC53",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#B49B36",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 5,
+      "c": "#CB548C",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#B7437E",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#CB548C",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 6,
+      "c": "#CF7939",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#BE6240",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#D69743",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 1,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 7,
+      "c": "#C5B142",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#B49B36",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#B49B36",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 5,
+      "c": "#CB548C",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#B7437E",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#E47CA0",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#CB548C",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#CB548C",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#B7437E",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#B7437E",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 2,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 6,
+      "c": "#D69743",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 6,
+      "c": "#CF7939",
+      "grove": "Amber woodland"
+    },
+    {
+      "v": 3,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 7,
+      "c": "#C5B142",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 5,
+      "c": "#CB548C",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#B7437E",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#B7437E",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#CB548C",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 3,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 7,
+      "c": "#B49B36",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#B49B36",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#D6BC53",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#B49B36",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 5,
+      "c": "#E47CA0",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#E47CA0",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#E47CA0",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#E47CA0",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 7,
+      "c": "#C5B142",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#C5B142",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#C5B142",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 5,
+      "c": "#B7437E",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 4,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 7,
+      "c": "#D6BC53",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 7,
+      "c": "#B49B36",
+      "grove": "Golden cottage grove"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 5,
+      "c": "#B7437E",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#CB548C",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#B7437E",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 5,
+      "c": "#E47CA0",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 5,
+      "c": "#CB548C",
+      "grove": "Blossom grove"
+    },
+    {
+      "v": 4,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 4,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 8,
+      "c": "#418D87",
+      "grove": "Jade creek"
+    },
+    {
+      "v": 8,
+      "c": "#3A7A7B",
+      "grove": "Jade creek"
+    },
+    {
+      "v": 4,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 6,
+      "c": "#D97059",
+      "grove": "Coral river bend"
+    },
+    {
+      "v": 4,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 2,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 8,
+      "c": "#519C91",
+      "grove": "Jade creek"
+    },
+    {
+      "v": 8,
+      "c": "#519C91",
+      "grove": "Jade creek"
+    },
+    {
+      "v": 8,
+      "c": "#418D87",
+      "grove": "Jade creek"
+    },
+    {
+      "v": 1,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 4,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 8,
+      "c": "#519C91",
+      "grove": "Jade creek"
+    },
+    {
+      "v": 2,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 4,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 6,
+      "c": "#D97059",
+      "grove": "Coral river bend"
+    },
+    {
+      "v": 6,
+      "c": "#D97059",
+      "grove": "Coral river bend"
+    },
+    {
+      "v": 0,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 8,
+      "c": "#3A7A7B",
+      "grove": "Jade creek"
+    },
+    {
+      "v": 8,
+      "c": "#418D87",
+      "grove": "Jade creek"
+    },
+    {
+      "v": 8,
+      "c": "#519C91",
+      "grove": "Jade creek"
+    },
+    {
+      "v": 3,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 2,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 6,
+      "c": "#B94651",
+      "grove": "Coral river bend"
+    },
+    {
+      "v": 4,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 2,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 6,
+      "c": "#C7544D",
+      "grove": "Coral river bend"
+    },
+    {
+      "v": 0,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 4,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 4,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 2,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#709E40",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 0,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#83AB43",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 3,
+      "c": "#94B94F",
+      "grove": "Lime clearing"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 1,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 2,
+      "c": "#2D6242",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 3,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 4,
+      "c": "#497D49",
+      "grove": "Emerald frame"
+    },
+    {
+      "v": 0,
+      "c": "#396F43",
+      "grove": "Emerald frame"
+    }
+  ],
+  "bushes": [
+    {
+      "c": "#4E7B3C"
+    },
+    {
+      "c": "#658C42"
+    },
+    {
+      "c": "#38734A"
+    },
+    {
+      "c": "#4E7B3C"
+    },
+    {
+      "c": "#658C42"
+    },
+    {
+      "c": "#38734A"
+    },
+    {
+      "c": "#4E7B3C"
+    },
+    {
+      "c": "#658C42"
+    },
+    {
+      "c": "#38734A"
+    },
+    {
+      "c": "#4E7B3C"
+    },
+    {
+      "c": "#658C42"
+    },
+    {
+      "c": "#38734A"
+    },
+    {
+      "c": "#4E7B3C"
+    },
+    {
+      "c": "#658C42"
+    },
+    {
+      "c": "#38734A"
+    },
+    {
+      "c": "#4E7B3C"
+    },
+    {
+      "c": "#658C42"
+    },
+    {
+      "c": "#38734A"
+    },
+    {
+      "c": "#4E7B3C"
+    },
+    {
+      "c": "#658C42"
+    },
+    {
+      "c": "#38734A"
+    },
+    {
+      "c": "#4E7B3C"
+    },
+    {
+      "c": "#658C42"
+    },
+    {
+      "c": "#38734A"
+    },
+    {
+      "c": "#4E7B3C"
+    },
+    {
+      "c": "#658C42"
+    },
+    {
+      "c": "#38734A"
+    },
+    {
+      "c": "#4E7B3C"
+    }
+  ]
+}

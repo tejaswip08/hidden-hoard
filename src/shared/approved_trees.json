@@ -1,0 +1,351 @@
+{
+  "parts": {
+    "birch": [
+      "wood",
+      "leaves"
+    ],
+    "birch_pink": [
+      "wood",
+      "leaves"
+    ],
+    "birch_lime": [
+      "wood",
+      "leaves"
+    ],
+    "birch_silver": [
+      "wood",
+      "leaves"
+    ],
+    "palm": [
+      "wood",
+      "leaves"
+    ],
+    "mystic": [
+      "wood",
+      "leaves",
+      "seeds"
+    ],
+    "dead": [
+      "wood",
+      "twigs"
+    ]
+  },
+  "placements": [
+    {
+      "index": 50,
+      "species": "mystic"
+    },
+    {
+      "index": 51,
+      "species": "mystic"
+    },
+    {
+      "index": 53,
+      "species": "mystic"
+    },
+    {
+      "index": 65,
+      "species": "mystic"
+    },
+    {
+      "index": 66,
+      "species": "mystic"
+    },
+    {
+      "index": 67,
+      "species": "mystic"
+    },
+    {
+      "index": 68,
+      "species": "mystic"
+    },
+    {
+      "index": 83,
+      "species": "mystic"
+    },
+    {
+      "index": 96,
+      "species": "mystic"
+    },
+    {
+      "index": 97,
+      "species": "mystic"
+    },
+    {
+      "index": 111,
+      "species": "mystic"
+    },
+    {
+      "index": 139,
+      "species": "dead"
+    },
+    {
+      "index": 143,
+      "species": "birch"
+    },
+    {
+      "index": 147,
+      "species": "dead"
+    },
+    {
+      "index": 148,
+      "species": "dead"
+    },
+    {
+      "index": 150,
+      "species": "birch_pink"
+    },
+    {
+      "index": 162,
+      "species": "birch"
+    },
+    {
+      "index": 163,
+      "species": "birch"
+    },
+    {
+      "index": 170,
+      "species": "dead"
+    },
+    {
+      "index": 171,
+      "species": "dead"
+    },
+    {
+      "index": 182,
+      "species": "birch"
+    },
+    {
+      "index": 183,
+      "species": "birch"
+    },
+    {
+      "index": 187,
+      "species": "dead"
+    },
+    {
+      "index": 192,
+      "species": "birch_pink"
+    },
+    {
+      "index": 199,
+      "species": "birch"
+    },
+    {
+      "index": 200,
+      "species": "birch"
+    },
+    {
+      "index": 201,
+      "species": "birch"
+    },
+    {
+      "index": 202,
+      "species": "birch"
+    },
+    {
+      "index": 206,
+      "species": "dead"
+    },
+    {
+      "index": 207,
+      "species": "dead"
+    },
+    {
+      "index": 210,
+      "species": "birch_pink"
+    },
+    {
+      "index": 217,
+      "species": "birch"
+    },
+    {
+      "index": 218,
+      "species": "birch"
+    },
+    {
+      "index": 219,
+      "species": "birch"
+    },
+    {
+      "index": 224,
+      "species": "dead"
+    },
+    {
+      "index": 225,
+      "species": "dead"
+    },
+    {
+      "index": 226,
+      "species": "dead"
+    },
+    {
+      "index": 228,
+      "species": "birch_pink"
+    },
+    {
+      "index": 231,
+      "species": "birch_pink"
+    },
+    {
+      "index": 234,
+      "species": "birch_silver"
+    },
+    {
+      "index": 238,
+      "species": "birch"
+    },
+    {
+      "index": 245,
+      "species": "dead"
+    },
+    {
+      "index": 246,
+      "species": "birch_pink"
+    },
+    {
+      "index": 249,
+      "species": "birch_pink"
+    },
+    {
+      "index": 251,
+      "species": "birch"
+    },
+    {
+      "index": 252,
+      "species": "birch"
+    },
+    {
+      "index": 253,
+      "species": "birch"
+    },
+    {
+      "index": 254,
+      "species": "birch"
+    },
+    {
+      "index": 260,
+      "species": "dead"
+    },
+    {
+      "index": 261,
+      "species": "birch_pink"
+    },
+    {
+      "index": 264,
+      "species": "birch_pink"
+    },
+    {
+      "index": 265,
+      "species": "birch"
+    },
+    {
+      "index": 266,
+      "species": "birch"
+    },
+    {
+      "index": 267,
+      "species": "birch"
+    },
+    {
+      "index": 281,
+      "species": "birch"
+    },
+    {
+      "index": 282,
+      "species": "birch"
+    },
+    {
+      "index": 297,
+      "species": "birch_pink"
+    },
+    {
+      "index": 299,
+      "species": "birch_lime"
+    },
+    {
+      "index": 303,
+      "species": "birch_pink"
+    },
+    {
+      "index": 312,
+      "species": "palm"
+    },
+    {
+      "index": 313,
+      "species": "palm"
+    },
+    {
+      "index": 314,
+      "species": "palm"
+    },
+    {
+      "index": 320,
+      "species": "palm"
+    },
+    {
+      "index": 321,
+      "species": "palm"
+    },
+    {
+      "index": 322,
+      "species": "palm"
+    },
+    {
+      "index": 332,
+      "species": "palm"
+    },
+    {
+      "index": 333,
+      "species": "palm"
+    },
+    {
+      "index": 334,
+      "species": "palm"
+    },
+    {
+      "index": 346,
+      "species": "palm"
+    },
+    {
+      "index": 347,
+      "species": "palm"
+    },
+    {
+      "index": 348,
+      "species": "palm"
+    },
+    {
+      "index": 359,
+      "species": "palm"
+    },
+    {
+      "index": 360,
+      "species": "palm"
+    },
+    {
+      "index": 361,
+      "species": "palm"
+    },
+    {
+      "index": 362,
+      "species": "palm"
+    },
+    {
+      "index": 371,
+      "species": "palm"
+    },
+    {
+      "index": 372,
+      "species": "palm"
+    },
+    {
+      "index": 381,
+      "species": "palm"
+    },
+    {
+      "index": 382,
+      "species": "palm"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; overflow: hidden; }
+body { font-family: 'Fredoka', system-ui, sans-serif; color: #FFF1DC; background: #10180F; -webkit-font-smoothing: antialiased; }
+
+.sp { position: relative; height: 100%; overflow: hidden; isolation: isolate; }
+.sp-bg { position: absolute; inset: -4%; background-size: cover; background-position: 50% 60%; animation: drift 28s ease-in-out infinite alternate; z-index: -4; }
+.sp-dim-scene .sp-bg { filter: grayscale(0.75) brightness(0.55); animation: none; }
+/* warm god-rays from the top left, slowly swaying */
+.sp-rays { position: absolute; inset: -30% -10% 0 -10%; z-index: -3; mix-blend-mode: screen; opacity: 0.55;
+  background: repeating-conic-gradient(from 200deg at 15% -10%, rgba(255, 210, 130, 0.22) 0deg 4deg, transparent 4deg 11deg);
+  -webkit-mask-image: radial-gradient(90% 80% at 15% 0%, #000 0%, transparent 70%); mask-image: radial-gradient(90% 80% at 15% 0%, #000 0%, transparent 70%);
+  animation: sway 14s ease-in-out infinite alternate; }
+.sp-dim-scene .sp-rays { display: none; }
+.sp-shade { position: absolute; inset: 0; z-index: -2;
+  background: radial-gradient(48% 50% at 50% 55%, rgba(10, 8, 24, 0.55) 0%, rgba(10, 8, 24, 0) 100%),
+    radial-gradient(120% 90% at 50% 50%, rgba(10, 8, 24, 0) 55%, rgba(10, 8, 24, 0.55) 100%),
+    linear-gradient(180deg, rgba(14, 10, 30, 0.5) 0%, rgba(14, 10, 30, 0) 26%, rgba(14, 10, 30, 0) 62%, rgba(10, 8, 22, 0.7) 100%); }
+/* gilded inner border */
+.sp-frame { position: absolute; inset: 8px; border-radius: 18px; border: 1.5px solid rgba(255, 214, 140, 0.45); box-shadow: inset 0 0 0 4px rgba(20, 12, 36, 0.35), inset 0 0 40px rgba(255, 190, 90, 0.12); pointer-events: none; z-index: 1; }
+.sp-flies { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.sp-flies i { position: absolute; border-radius: 50%; background: #FFE9A0; box-shadow: 0 0 8px 3px rgba(255, 220, 120, 0.75); opacity: 0; animation: fly 7s ease-in-out infinite; }
+
+.sp-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px 16px 16px; gap: 2px; }
+
+.sp-eyebrow { margin: 0; font-size: clamp(10px, 2.6vw, 12.5px); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #FFE2A6; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+
+/* the title: stacked gold letters with a dark outline and glow */
+.sp-logo { margin: 0; width: clamp(200px, 56vw, 300px); line-height: 0; }
+.sp-logo span { font-weight: 700; letter-spacing: 0.02em; background: linear-gradient(180deg, #FFF6C9 0%, #FFD35C 45%, #F29A1F 78%, #C8620E 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1.5px #2A1430; paint-order: stroke fill; }
+.sp-logo-top { font-size: clamp(26px, 7.5vw, 40px); }
+.sp-logo-bottom { font-size: clamp(38px, 11vw, 60px); }
+
+/* treasure medallion with a turning light burst */
+.sp-medal { position: relative; width: 112px; height: 112px; margin: 8px 0 2px; display: grid; place-items: center; }
+.sp-burst { position: absolute; inset: -34px; border-radius: 50%; animation: spin 18s linear infinite;
+  background: repeating-conic-gradient(rgba(255, 216, 120, 0.5) 0deg 7deg, transparent 7deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 68%); mask-image: radial-gradient(circle, #000 25%, transparent 68%); }
+.sp-ring { position: relative; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 38%, #4B2C77 0%, #24123F 70%);
+  border: 4px solid #FFD067; box-shadow: 0 0 0 3px #2A1430, 0 0 26px 6px rgba(255, 200, 90, 0.55), inset 0 0 18px rgba(255, 200, 120, 0.35); }
+.sp-art { animation: bob 2.8s ease-in-out infinite; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55)); }
+.sp-rarity { position: absolute; bottom: -8px; padding: 2px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #2A1430; background: linear-gradient(180deg, #FFE7A0, #FFC24A); border: 2px solid #2A1430; }
+.sp-epic .sp-rarity, .sp-legendary .sp-rarity { background: linear-gradient(180deg, #F4C2FF, #B86BFF); }
+.sp-common .sp-rarity { background: linear-gradient(180deg, #E8F2D8, #B9D59A); }
+.sp-medal-locked .sp-lock { font-size: 46px; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: rgba(20, 12, 36, 0.75); border: 3px solid rgba(255, 214, 140, 0.5); }
+
+.sp-today { margin: 8px 0 0; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #CFE8B8; }
+.sp-name { margin: 0; font-size: clamp(22px, 6vw, 30px); font-weight: 700; color: #FFF4D6; text-shadow: 0 2px 0 #1B0F2E, 0 0 18px rgba(255, 200, 100, 0.45); }
+.sp-tag, .sp-result, .sp-note { margin: 2px 0 0; font-size: 14px; font-weight: 500; color: #F1E6D0; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
+.sp-tag b { color: #FFD35C; }
+.sp-result { color: #FFE2A6; }
+.sp-ended { margin: 8px 0 2px; font-size: 26px; color: #FFD27A; text-shadow: 0 2px 0 #1B0F2E; }
+
+.sp-play { position: relative; overflow: hidden; margin-top: 12px; font: inherit; font-size: clamp(19px, 5vw, 23px); font-weight: 700; letter-spacing: 0.02em; color: #2A1406;
+  padding: 12px 40px; border-radius: 20px; border: 3px solid #1B0F2E; cursor: pointer;
+  background: linear-gradient(180deg, #FFF0A8 0%, #FFCD45 50%, #F4A21E 100%);
+  box-shadow: 0 6px 0 #1B0F2E, 0 0 0 4px rgba(255, 214, 120, 0.25), 0 10px 28px rgba(255, 170, 40, 0.45);
+  animation: glow 2.4s ease-in-out infinite; }
+.sp-play:active { transform: translateY(4px); box-shadow: 0 2px 0 #1B0F2E; }
+.sp-play-shine { position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent); transform: skewX(-20deg); animation: shine 3.2s ease-in-out infinite; }
+
+.sp-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.sp-stats span { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; color: #F4ECDA; background: rgba(16, 10, 30, 0.6); border: 1px solid rgba(255, 214, 140, 0.35); backdrop-filter: blur(3px); }
+.sp-stats b { color: #FFD35C; }
+
+.sp-loader { width: 34px; height: 34px; margin-top: 16px; border-radius: 50%; border: 4px solid rgba(255, 214, 140, 0.25); border-top-color: #FFD35C; animation: spin 0.9s linear infinite; }
+
+/* short cards: tighten */
+@media (max-height: 430px) {
+  .sp-medal { width: 84px; height: 84px; margin-top: 4px; }
+  .sp-ring { width: 80px; height: 80px; transform: scale(0.85); }
+  .sp-logo { width: 190px; }
+  .sp-stats { margin-top: 8px; } .sp-play { margin-top: 8px; padding: 9px 32px; }
+}
+
+@keyframes drift { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.1) translate(-2%, -1.5%); } }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translateY(-5px) rotate(-3deg); } }
+@keyframes fly { 0%, 100% { opacity: 0; transform: translate(0, 0); } 30% { opacity: 0.95; } 60% { opacity: 0.6; transform: translate(14px, -22px); } 80% { opacity: 0.9; transform: translate(-8px, -34px); } }
+@keyframes glow { 50% { box-shadow: 0 6px 0 #1B0F2E, 0 0 0 7px rgba(255, 214, 120, 0.18), 0 10px 36px rgba(255, 180, 60, 0.7); } }
+@keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .sp *, .sp-bg { animation: none !important; } }

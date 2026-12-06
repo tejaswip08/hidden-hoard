@@ -1,0 +1,27 @@
+{
+  "width": 10.0,
+  "height": 6.75,
+  "platformTop": 0.51,
+  "stepHalfWidth": 2.49,
+  "stepInner": 3.92,
+  "rimRadius": 5.0,
+  "glow": {
+    "crystal": [
+      0.01,
+      6.4,
+      0.51
+    ],
+    "lanterns": [
+      [
+        0.0,
+        3.16,
+        2.9
+      ],
+      [
+        -2.35,
+        3.03,
+        2.7
+      ]
+    ]
+  }
+}
