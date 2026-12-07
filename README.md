@@ -1,55 +1,51 @@
-<div align="center">
-
-<img src="docs/screenshots/thumbnail.jpg" alt="Hidden Hoard" width="100%"/>
+![Hidden Hoard](https://raw.githubusercontent.com/tejaswip08/hidden-hoard/main/docs/screenshots/thumbnail.jpg)
 
 # 💎 Hidden Hoard
 
 ### A new treasure is buried in the forest every day. You get **two digs** to find it.
 
-<a href="https://www.reddit.com/r/HiddenHoard"><img src="https://img.shields.io/badge/▶_Play_now-r%2FHiddenHoard-FF4500?style=for-the-badge&logo=reddit&logoColor=white" alt="Play on Reddit"/></a>
-<a href="https://developers.reddit.com/apps/hiddenhoard"><img src="https://img.shields.io/badge/Devvit-App-FF4500?style=for-the-badge&logo=reddit&logoColor=white" alt="Devvit app"/></a>
-<a href="https://devpost.com/software/hidden-hoard"><img src="https://img.shields.io/badge/Devpost-Hidden_Hoard-003E54?style=for-the-badge&logo=devpost&logoColor=white" alt="Devpost"/></a>
+**A daily 3D treasure hunt played right inside a Reddit post.** Everyone on the subreddit hunts the *same* treasure in the *same* forest on the *same* day, then shows off their finds on the leaderboard and in the comments.
 
-<img src="https://img.shields.io/badge/three.js-black?style=flat-square&logo=threedotjs" alt="three.js"/>
-<img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
-<img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis"/>
-<img src="https://img.shields.io/badge/Hono-E36002?style=flat-square&logo=hono&logoColor=white" alt="Hono"/>
-<img src="https://img.shields.io/badge/Blender-F5792A?style=flat-square&logo=blender&logoColor=white" alt="Blender"/>
+- ▶ **Play:** [r/HiddenHoard](https://www.reddit.com/r/HiddenHoard)
+- 🧩 **Devvit app:** [developers.reddit.com/apps/hiddenhoard](https://developers.reddit.com/apps/hiddenhoard)
+- 🏆 **Devpost:** [devpost.com/software/hidden-hoard](https://devpost.com/software/hidden-hoard)
+- 💻 **Code:** [github.com/tejaswip08/hidden-hoard](https://github.com/tejaswip08/hidden-hoard)
 
-**A daily 3D treasure hunt played right inside a Reddit post.**<br/>
-Everyone on the subreddit hunts the *same* treasure in the *same* forest on the *same* day,<br/>
-then shows off their finds on the leaderboard and in the comments.
-
-</div>
+Built with three.js, React, TypeScript, Redis, Hono and Blender.
 
 ---
 
-<table>
-<tr>
-<td align="center" width="25%">🗓️<br/><b>Daily</b><br/><sub>New treasure & post every day at 00:00 UTC</sub></td>
-<td align="center" width="25%">💎<br/><b>1,000 treasures</b><br/><sub>40 objects × 25 materials, Rare → Mythic</sub></td>
-<td align="center" width="25%">⛏️<br/><b>2 digs</b><br/><sub>8 glowing spots, only one is real</sub></td>
-<td align="center" width="25%">🏆<br/><b>Show off</b><br/><sub>Leaderboards & trophy cabinets</sub></td>
-</tr>
-</table>
+## ✨ At a glance
+
+| 🗓️ Daily | 💎 1,000 treasures | ⛏️ 2 digs | 🏆 Show off |
+|---|---|---|---|
+| New treasure and post every day at 00:00 UTC | 40 objects × 25 materials, Rare to Mythic | 8 glowing spots, only one is real | Leaderboards and trophy cabinets |
 
 ## 📸 Screenshots
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/1_welcome_card.jpg" alt="Daily post card"/><p align="center"><b>The daily post</b><br/><sub>Today's treasure, your streak and a live countdown</sub></p></td>
-<td width="50%"><img src="docs/screenshots/3_crossroads_fountain.jpg" alt="Goddess Fountain"/><p align="center"><b>The Goddess Fountain</b><br/><sub>The crossroads at the heart of the forest</sub></p></td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/4_witch_hut.jpg" alt="Witch's Hut"/><p align="center"><b>The Witch's Hut</b><br/><sub>Keep away, she steals from your bag</sub></p></td>
-<td><img src="docs/screenshots/2_loading.jpg" alt="Loading"/><p align="center"><b>Fast loading</b><br/><sub>Compressed 3D straight into the forest</sub></p></td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/5_leaderboard.jpg" alt="Leaderboard"/><p align="center"><b>Hall of Hoarders</b><br/><sub>Four boards with gold, silver and bronze podiums</sub></p></td>
-<td><img src="docs/screenshots/6_trophy_cabinet.jpg" alt="Trophy cabinet"/><p align="center"><b>Trophy cabinets</b><br/><sub>Browse any hunter's collection</sub></p></td>
-</tr>
-</table>
+**The daily post:** today's treasure, your streak and a live countdown.
+
+![Daily post card](https://raw.githubusercontent.com/tejaswip08/hidden-hoard/main/docs/screenshots/1_welcome_card.jpg)
+
+**The Goddess Fountain:** the crossroads at the heart of the forest.
+
+![Goddess Fountain](https://raw.githubusercontent.com/tejaswip08/hidden-hoard/main/docs/screenshots/3_crossroads_fountain.jpg)
+
+**The Witch's Hut:** keep away, she steals from your bag.
+
+![Witch's Hut](https://raw.githubusercontent.com/tejaswip08/hidden-hoard/main/docs/screenshots/4_witch_hut.jpg)
+
+**Fast loading:** compressed 3D, straight into the forest.
+
+![Loading screen](https://raw.githubusercontent.com/tejaswip08/hidden-hoard/main/docs/screenshots/2_loading.jpg)
+
+**Hall of Hoarders:** four boards with gold, silver and bronze podiums.
+
+![Leaderboard](https://raw.githubusercontent.com/tejaswip08/hidden-hoard/main/docs/screenshots/5_leaderboard.jpg)
+
+**Trophy cabinets:** browse any hunter's collection.
+
+![Trophy cabinet](https://raw.githubusercontent.com/tejaswip08/hidden-hoard/main/docs/screenshots/6_trophy_cabinet.jpg)
 
 ## 🎮 How to play
 
@@ -63,13 +59,14 @@ then shows off their finds on the leaderboard and in the comments.
 A full hunt takes about 3 to 5 minutes.
 
 ### 🌲 Around the forest
-- **Goddess Fountain**: the crossroads at the heart of the forest, where every path begins.
-- **Loot and potions**: coins, jewels and potions lie along the paths. Potions can make you faster, hide you from the witch, give an extra dig, or fade away decoy spots.
-- **Healing mushrooms**: walk over one to restore your health. Your health shows as a coloured ring around your hero (green, then yellow, then flashing red).
-- **The Witch's Hut**: keep away. If the witch catches you she steals from your bag, or your gems if the bag is empty. If she defeats you, your hunt is over until tomorrow.
-- **Gem Shop**: sell treasures, buy what other players have listed (see who sold each one), or trade a treasure for extra digs.
-- **Home**: your cottage. Your treasure shelf and potion shelf live here, and you can sleep inside, safe from the witch.
-- **Day and night**: the forest follows your local time, from sunrise to a firefly-lit night.
+
+- **Goddess Fountain:** the crossroads at the heart of the forest, where every path begins.
+- **Loot and potions:** coins, jewels and potions lie along the paths. Potions can make you faster, hide you from the witch, give an extra dig, or fade away decoy spots.
+- **Healing mushrooms:** walk over one to restore your health. Your health shows as a coloured ring around your hero (green, then yellow, then flashing red).
+- **The Witch's Hut:** keep away. If the witch catches you she steals from your bag, or your gems if the bag is empty. If she defeats you, your hunt is over until tomorrow.
+- **Gem Shop:** sell treasures, buy what other players have listed (see who sold each one), or trade a treasure for extra digs.
+- **Home:** your cottage. Your treasure shelf and potion shelf live here, and you can sleep inside, safe from the witch.
+- **Day and night:** the forest follows your local time, from sunrise to a firefly-lit night.
 
 ## 💎 1,000 treasures
 
@@ -88,10 +85,10 @@ The order is shuffled with a secret kept on the server, so nobody can predict to
 
 Tap **🏆 Leaderboard** in the top-right corner. There are four boards, each with a gold, silver and bronze podium for the top three:
 
-- **⚡ Today**: fastest to find today's treasure.
-- **🔥 Streak**: most days hunted in a row.
-- **💎 Hoard**: the most valuable treasure shelf.
-- **🏆 Finds**: most treasures ever found.
+- **⚡ Today:** fastest to find today's treasure.
+- **🔥 Streak:** most days hunted in a row.
+- **💎 Hoard:** the most valuable treasure shelf.
+- **🏆 Finds:** most treasures ever found.
 
 Your own rank is always pinned at the bottom.
 
@@ -124,10 +121,10 @@ Everything is stored on Reddit (Devvit Redis) under your Reddit account: gems, b
 ## 🙏 Credits
 
 - **KayKit Forest Nature Pack** by Kay Lousberg ([kaylousberg.com](https://www.kaylousberg.com)), CC0.
-- **Hero, cottage, Gem Shop, Witch's Hut, witch, Pet Shop and Goddess Fountain**: generated with [Meshy](https://www.meshy.ai) (Meshy 6), used under **CC BY 4.0**, then prepared in Blender.
+- **Hero, cottage, Gem Shop, Witch's Hut, witch, Pet Shop and Goddess Fountain:** generated with [Meshy](https://www.meshy.ai) (Meshy 6), used under **CC BY 4.0**, then prepared in Blender.
 - Font: [Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL Open Font License).
 - Everything else (the forest, the terrain, rivers, UI and game design) was made for this game.
 
 ---
 
-<div align="center"><sub>Made for <b>Reddit's Game of the Day Hackathon</b> · See you at tomorrow's dig ⛏️</sub></div>
+*Made for Reddit's Game of the Day Hackathon · See you at tomorrow's dig ⛏️*

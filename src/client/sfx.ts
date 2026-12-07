@@ -129,8 +129,13 @@ function voice(at: number, f0: number, vol: number, pan: number, shape: { pitch:
 }
 const WOW = { dur: 1.35, pitch: [[0, 0.8], [0.45, 1.5], [0.75, 1.5], [1.25, 0.9]] as [number, number][],
   f1: [[0, 300], [0.5, 750], [1.2, 380]] as [number, number][], f2: [[0, 870], [0.5, 1200], [1.2, 800]] as [number, number][] };
-/** a witch "heh!" syllable: nasal "eh" with a falling pitch */
-const HEH = (d: number) => ({ dur: d, pitch: [[0, 1.15], [d, 0.85]] as [number, number][], f1: [[0, 560]] as [number, number][], f2: [[0, 1900]] as [number, number][] });
+
+/** a cartoon "hee-hee-hee~": bright "ee" vowels hopping upward, the last one sliding up and down */
+function giggle(at: number, n: number, v: number) {
+  const EE = (d: number, up: number) => ({ dur: d, pitch: [[0, 1], [d * 0.4, up], [d, 0.95]] as [number, number][], f1: [[0, 320]] as [number, number][], f2: [[0, 2400]] as [number, number][] });
+  for (let i = 0; i < n; i++) voice(at + i * 0.13, 520 + i * 40, 0.22 * v, 0.15, EE(0.1, 1.15));
+  voice(at + n * 0.13 + 0.04, 640, 0.24 * v, 0.15, { dur: 0.45, pitch: [[0, 1], [0.15, 1.35], [0.45, 0.9]], f1: [[0, 320]], f2: [[0, 2400], [0.45, 2000]] });
+}
 
 // ---------- one-shot effects ----------
 
@@ -217,13 +222,14 @@ export function play(name: Sfx, vol = 1, pan = 0) {
       noise(t, 0.1, { freq: 400, vol: 0.2, type: 'lowpass' });
       break;
     case 'heartbeat': tone(60, t, 0.12, { vol: 0.25, slide: 0.7 }); tone(55, t + 0.2, 0.14, { vol: 0.2, slide: 0.7 }); break;
-    case 'witch': // she spots you: rising "Hmmm?!" screech then the cackle
-      tone(500, t, 0.35, { type: 'sawtooth', vol: 0.05, slide: 2.4 });
-      for (let i = 0; i < 5; i++) voice(t + 0.35 + i * 0.12, 380 - i * 18, 0.4, 0.2, HEH(0.1));
+    case 'witch': // she spots you: a startled magical "ooh!" sting, then a quick giggle
+      tone(392, t, 0.18, { type: 'triangle', vol: 0.1 }); tone(466, t + 0.12, 0.18, { type: 'triangle', vol: 0.1 }); tone(587, t + 0.24, 0.35, { type: 'triangle', vol: 0.11 });
+      noise(t, 0.4, { freq: 1200, q: 2, vol: 0.05, slide: 3 });
+      giggle(t + 0.45, 3, 0.8);
       break;
-    case 'witchLaugh': // the classic long cackle: "heh heh heh heh HEHHH"
-      for (let i = 0; i < 7; i++) voice(t + i * 0.11, 420 - i * 15, 0.42, Math.sin(i) * 0.3, HEH(0.095));
-      voice(t + 0.82, 340, 0.4, 0, { dur: 0.6, pitch: [[0, 1.3], [0.6, 0.7]], f1: [[0, 600], [0.6, 500]], f2: [[0, 1900], [0.6, 1500]] });
+    case 'witchLaugh': // a playful cartoon "tee-hee-hee~" with magic twinkles, not a scary cackle
+      giggle(t, 4, 1);
+      for (let i = 0; i < 6; i++) tone(1800 + i * 260, t + 0.55 + i * 0.05, 0.18, { vol: 0.035, type: 'triangle', pan: Math.sin(i * 2) * 0.5 });
       break;
     case 'witchWake': // a cranky yawn
       voice(t, 260, 0.3, 0, { dur: 1.1, pitch: [[0, 1], [0.4, 1.4], [1.1, 0.8]], f1: [[0, 400], [0.4, 800], [1.1, 350]], f2: [[0, 900], [0.4, 1250], [1.1, 700]] });

@@ -6,3 +6,11 @@ art/
 .claude/
 .mcp.json
 *.log
+
+# trailer build files (large media stay local)
+trailer/node_modules/
+trailer/output/
+trailer/gameplay/*.mp4
+trailer/gameplay/.frames/
+trailer/gameplay/sheets/
+trailer/audio/mono.f32
