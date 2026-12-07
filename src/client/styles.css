@@ -1113,3 +1113,12 @@ button.ps-dot.on { opacity: 1; transform: translateY(-1px) scale(1.06); box-shad
 .top-right .lb-open { position: static; }
 /* when the status bar is too wide to share the top row, the stack starts just below it */
 @media (max-width: 899px) { .top-right { top: 66px; } }
+
+/* sound toggle beside the leaderboard button */
+.tr-row { display: flex; gap: 8px; align-items: center; }
+.mute-btn { width: 44px; height: 40px; border-radius: 14px; border: 3px solid var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0;
+  background: linear-gradient(180deg, #FFF0A8, #FFCD45 55%, #F4A21E); box-shadow: 0 4px 0 var(--ink), 0 0 16px rgba(255, 190, 70, 0.45); }
+.mute-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.mute-btn.off { background: linear-gradient(180deg, #E9E3F2, #BDB3CF 60%, #9C90B3); box-shadow: 0 4px 0 var(--ink); }
+.spk-waves { transform-origin: 24px 20px; animation: spk-pulse 1.4s ease-in-out infinite; }
+@keyframes spk-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.12); opacity: 0.75; } }

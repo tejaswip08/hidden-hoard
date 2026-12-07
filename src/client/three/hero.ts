@@ -26,6 +26,9 @@ export class Hero {
   /** 0 by day ... 1 at night (set by the world's day cycle) */
   lanternLevel = 0;
   speed = 0;
+  /** called on each footfall while walking */
+  onStep: ((kind: 'step' | 'run' | 'splash' | 'swim') => void) | null = null;
+  private stride = 0;
   private fadeMaterials: { material: THREE.Material; transparent: boolean; opacity: number; depthWrite: boolean }[] = [];
 
   constructor(gltf: GLTF, private collision: Collision, private heightAt: (x: number, z: number) => number) {
@@ -141,6 +144,9 @@ export class Hero {
       const [nx, nz] = this.collision.move(this.x, this.z, this.x + dx, this.z + dz);
       this.root.position.x = nx;
       this.root.position.z = nz;
+      this.stride += this.speed * dt;
+      const strideLen = swimming ? 1.6 : run ? 1.5 : 1.1;
+      if (this.stride > strideLen) { this.stride = 0; this.onStep?.(swimming ? 'swim' : bank < -0.15 ? 'splash' : run ? 'run' : 'step'); }
     }
     // ground follow, smoothed
     const nextBank = crossingAt(this.x, this.z) ? 1 : waterField(this.x, this.z);

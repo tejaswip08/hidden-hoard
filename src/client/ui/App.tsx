@@ -22,6 +22,8 @@ import type { BagItem } from '../../shared/api';
 import { Fps } from './Fps';
 import { Minimap } from './Minimap';
 import { Leaderboard } from './Leaderboard';
+import { initSfx, play, setMuted, isMuted, onMuteChange, setDayPhase as sfxPhase, setTense, setIndoors, type Sfx } from '../sfx';
+import { SpeakerIcon } from './SpeakerIcon';
 
 type Phase = 'loading' | 'briefing' | 'hunting' | 'result' | 'travel' | 'done' | 'dead' | 'error';
 
@@ -77,6 +79,12 @@ export const App = () => {
   const [witchChase, setWitchChase] = useState(false);
   // health 0-100, kept per day in this browser (refills each new day)
   const [health, setHealthState] = useState(100);
+  // low health: a heartbeat thumps (faster when nearly out)
+  useEffect(() => {
+    if (health > 30 || health <= 0) return;
+    const id = setInterval(() => play('heartbeat', 0.8), health <= 15 ? 650 : 1000);
+    return () => clearInterval(id);
+  }, [health]);
   const healthRef = useRef(100);
   const [hurt, setHurt] = useState(0);
   const dayRef = useRef('');
@@ -98,6 +106,26 @@ export const App = () => {
   const [dayPhase, setDayPhase] = useState<'morning' | 'afternoon' | 'evening' | 'night'>('afternoon');
   const [collectionOpen, setCollectionOpen] = useState(false);
   const [lbOpen, setLbOpen] = useState(false);
+  const [muted, setMutedState] = useState(isMuted());
+  useEffect(() => {
+    initSfx();
+    const off = onMuteChange(setMutedState);
+    // a soft click on every button press
+    const onClick = (e: MouseEvent) => { if ((e.target as HTMLElement).closest?.('button')) play('click'); };
+    document.addEventListener('click', onClick, true);
+    // every panel/dialog (leaderboard, bag, map, shop, collection, result card...) pops open with a "bloop"
+    const isDialog = (n: Node) => n instanceof HTMLElement && (n.matches('[role="dialog"], [class*="-shade"]') || !!n.querySelector('[role="dialog"]'));
+    const mo = new MutationObserver((muts) => {
+      let opened = false, closed = false;
+      for (const m of muts) {
+        m.addedNodes.forEach((n) => { if (isDialog(n)) opened = true; });
+        m.removedNodes.forEach((n) => { if (isDialog(n)) closed = true; });
+      }
+      if (opened) play('open'); else if (closed) play('close');
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { off(); mo.disconnect(); document.removeEventListener('click', onClick, true); };
+  }, []);
   const [insideHouse, setInsideHouse] = useState(false);
   const [sleepHidden, setSleepHidden] = useState(false);
   useEffect(() => { if (!insideHouse) setSleepHidden(false); }, [insideHouse]);
@@ -125,7 +153,7 @@ export const App = () => {
     world.onNearSpot = setNear;
     world.onNearHouse = setNearHouse;
     world.onNearShop = (n) => { setNearShop(n); if (!n) setShopOpen(false); };
-    world.onHouseState = (inside) => { setInsideHouse(inside); setHouseBusy(false); api.setSleeping(inside).catch(() => {}); };
+    world.onHouseState = (inside) => { setInsideHouse(inside); setIndoors(inside); setHouseBusy(false); api.setSleeping(inside).catch(() => {}); };
     Promise.all([world.load(setProgress), api.init()])
       .then(([, d]) => {
         const lk = d as unknown as { status?: string; postDay?: string; todayUrl?: string };
@@ -139,7 +167,15 @@ export const App = () => {
         setBag(d.bag ?? []);
         world.setSpots(spotsForDay(d.dayKey));
         world.setGlowing(d.glowing ?? []);
-        setDayPhase(world.phase); world.onPhase = setDayPhase;
+        setDayPhase(world.phase); sfxPhase(world.phase); world.onPhase = (p) => { setDayPhase(p); sfxPhase(p); };
+        world.hero.onStep = (k) => play(k === 'run' ? 'stepRun' : k);
+        // positioned sounds: fade with distance from the hero and pan left/right on screen
+        world.onSfx = (name, x, z) => {
+          if (x === undefined || z === undefined) { play(name as Sfx); return; }
+          const dx = x - world.hero.x, dz = z - world.hero.z, d = Math.hypot(dx, dz);
+          const vol = Math.max(0, 1 - d / 28) ** 1.5;
+          play(name as Sfx, vol, Math.max(-0.8, Math.min(0.8, (dx - dz) / 20)));
+        };
         world.setLoot(dailyLoot(d.dayKey), d.lootCollected ?? []);
         setLootTaken(d.lootCollected ?? []);
         world.setPotions(dailyPotions(d.dayKey), d.potionsTaken ?? []);
@@ -154,12 +190,13 @@ export const App = () => {
           savedHealth.current = Math.min(100, before + MUSHROOM_HEAL);
           healthRef.current = savedHealth.current; setHealthState(savedHealth.current);
           // the server records the mushroom as eaten and saves the healed health in one call
+          play('heal');
           api.saveHealth(before, m.id).catch(() => { savedHealth.current = -1; });
           say(`🍄 Healing mushroom: +${Math.min(MUSHROOM_HEAL, 100 - before)} health`);
           return true;
         };
         world.onHeroHit = (dmg) => {
-          setHurt((n) => n + 1);
+          setHurt((n) => n + 1); play('hurt');
           const left = healthRef.current - dmg;
           setHealth(left);
           if (left <= 0) die();
@@ -178,12 +215,13 @@ export const App = () => {
               else { w.releasePotion(spawn.id); if (r.error) say(r.error); }
               return;
             }
-            w.collectPotionFx(spawn.id, true); setBag(r.bag); setBagPulse((n) => n + 1);
+            play('potion'); w.collectPotionFx(spawn.id, true); setBag(r.bag); setBagPulse((n) => n + 1);
             say(`🧪 ${name} fills your bag (${CONFIG.bagSize}/${CONFIG.bagSize}). Drink it, sell it or store it at home.`);
           } catch { w.releasePotion(spawn.id); }
         };
         world.onWitch = (s) => {
-          setWitchChase(s === 'chasing');
+          setWitchChase(s === 'chasing'); setTense(s === 'chasing');
+          if (s === 'chasing') play('witch');
           if (s === 'chasing') say('🧹 The witch is hunting you! Run home and sleep: only your house is safe.');
           if (s === 'escaped') say('Phew! You’re safe. The witch flies home… don’t get close again!');
         };
@@ -199,7 +237,7 @@ export const App = () => {
           try {
             const r = await api.collectLoot(l.id, worldRef.current!.hero.x, worldRef.current!.hero.z);
             worldRef.current?.collectLootFx(l.id, r.ok);
-            if (r.ok) { setGems(r.gems); setLootTaken(r.collected); say(`+${r.value} ◆  ${LOOT_TYPES[l.kind].name}!`); }
+            if (r.ok) { play('coin'); setGems(r.gems); setLootTaken(r.collected); say(`+${r.value} ◆  ${LOOT_TYPES[l.kind].name}!`); }
           } catch { worldRef.current?.collectLootFx(l.id, 'retry'); }
         };
         d.hunt.searched.forEach((s) => world.markSpot(s.spot, s.result));
@@ -229,7 +267,7 @@ export const App = () => {
   const fail = useCallback(async () => {
     const w = worldRef.current!;
     w.input.setEnabled(false);
-    w.hero.act('sad');
+    w.hero.act('sad'); play('fail');
     w.setCamera('closeup');
     await sleep(1400);
     setPhase('result');
@@ -249,7 +287,7 @@ export const App = () => {
     try {
       const r = await api.start();
       clock.current.offset = r.serverNow - Date.now();
-      beginHunt(r.hunt);
+      play('start'); beginHunt(r.hunt);
     } catch (e) { say((e as Error).message); } finally { setBusy(false); }
   };
 
@@ -258,7 +296,7 @@ export const App = () => {
     if (!w || busy || phase !== 'hunting') return;
     setBusy(true);
     if (near !== null) w.hero.faceTowards(...w.spots[near]!.p);
-    w.hero.act('search', 1.1);
+    w.hero.act('search', 1.1); play('dig');
     try {
       const [r] = await Promise.all([api.search(w.hero.x, w.hero.z), sleep(900)]);
       setHunt(r.hunt);
@@ -266,15 +304,15 @@ export const App = () => {
       if (r.spot !== null && r.result !== 'already' && r.result !== 'too-far') w.markSpot(r.spot, r.result as 'treasure' | 'decoy' | 'empty');
       if (r.result === 'treasure') {
         w.input.setEnabled(false);
-        w.revealAt(r.spot, 'treasure', data!.treasure);
+        w.revealAt(r.spot, 'treasure', data!.treasure); play('treasure');
         w.setCamera('closeup');
         setFasterThan(r.fasterThan ?? null);
         await sleep(2000);
         setPhase('result');
         return;
       }
-      if (r.result === 'decoy') { w.revealAt(r.spot, 'decoy'); say(r.decoyText ?? 'Just a pebble!'); }
-      else if (r.result === 'empty') { w.revealAt(r.spot, 'empty'); say(r.spot === null ? 'Only grass here. Try a glowing spot!' : 'Nothing here…'); }
+      if (r.result === 'decoy') { w.revealAt(r.spot, 'decoy'); play('decoy'); say(r.decoyText ?? 'Just a pebble!'); }
+      else if (r.result === 'empty') { w.revealAt(r.spot, 'empty'); play('empty'); say(r.spot === null ? 'Only grass here. Try a glowing spot!' : 'Nothing here…'); }
       else if (r.result === 'already') say('You already searched here.');
       if (r.hunt.status === 'failed') await fail();
     } catch (e) { say((e as Error).message); } finally { setBusy(false); }
@@ -312,7 +350,7 @@ export const App = () => {
       const r = await api.claim(choice);
       if (r.error) { say(r.error); return; }
       setHunt(r.hunt);
-      setFlyOut(choice);
+      setFlyOut(choice); play('whoosh');
       if (choice === 'bag') {
         // no travel: the card drops into the bag button, which bounces
         await sleep(650);
@@ -320,7 +358,7 @@ export const App = () => {
         setBag(r.bag); setBagPulse((n) => n + 1);
         setPhase('travel'); setFlyOut(null);
         w.setCamera('follow');
-        setArrival('bag');
+        setArrival('bag'); play('wow');
         await sleep(2600);
         setArrival(null);
         w.input.setEnabled(true);
@@ -336,8 +374,8 @@ export const App = () => {
       setIris('open');
       await sleep(650);
       setIris(null);
-      setArrival(choice);
-      if (choice === 'sell') setGems(r.gems);
+      setArrival(choice); play('wow');
+      if (choice === 'sell') { setGems(r.gems); setTimeout(() => play('sell'), 1300); }
       await sleep(2800);
       setArrival(null);
       setGems(r.gems);
@@ -350,7 +388,7 @@ export const App = () => {
   const die = () => {
     const w = worldRef.current!;
     if (phaseRef.current === 'dead') return;
-    setWitchChase(false);
+    setWitchChase(false); setTense(false); play('defeat');
     w.input.setEnabled(false); w.defeatScene();
     void api.die().catch(() => {});
     setPhase('dead');
@@ -358,7 +396,7 @@ export const App = () => {
   /** a potion was drunk: timed effects start in the world; instant ones already happened on the server */
   const applyDrink = (d: DrinkResult) => {
     const p = POTIONS[d.potion], w = worldRef.current!;
-    w.startEffect(d.potion);
+    w.startEffect(d.potion); setTimeout(() => play('magic'), 500);
     if (p.duration) setEffect({ potion: d.potion, until: Date.now() + p.duration * 1000 });
     if (d.dimmed) w.setDimmed(d.dimmed);
     if (d.potion === 'heal') setHealth(100);
@@ -454,7 +492,7 @@ export const App = () => {
             try {
               const r = await api.drinkPotion('bag', id);
               setBag(r.bag);
-              if (!r.ok) say(r.error ?? 'Couldn’t drink that.'); else if (r.drank) { applyDrink(r.drank); setBagOpen(false); }
+              if (!r.ok) say(r.error ?? 'Couldn’t drink that.'); else if (r.drank) { play('drink'); applyDrink(r.drank); setBagOpen(false); }
             } catch (e) { say((e as Error).message); } finally { setBusy(false); }
           }}
           onPotionHome={async (id) => {
@@ -564,7 +602,10 @@ export const App = () => {
               </div>
             </header>
           )}
+          <div className="tr-row">
+          <button className={`mute-btn${muted ? ' off' : ''}`} onClick={() => setMuted(!muted)} aria-label={muted ? 'Turn sound on' : 'Mute sound'} title={muted ? 'Sound off' : 'Sound on'}><SpeakerIcon muted={muted} /></button>
           {!insideHouse && <button className="lb-open" onClick={() => setLbOpen(true)} aria-label="Open the leaderboard"><span className="lb-cup" aria-hidden="true">🏆</span>Leaderboard</button>}
+          </div>
         </div>
       )}
       {lbOpen && <Leaderboard me={data?.username ?? ''} onClose={() => setLbOpen(false)} />}

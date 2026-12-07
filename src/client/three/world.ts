@@ -152,6 +152,8 @@ export class World {
   onWitch: ((s: 'calm' | 'chasing' | 'escaped') => void) | null = null;
   /** she caught the hero: App asks the server what she stole */
   onWitchCatch: (() => void) | null = null;
+  /** a positioned sound: the UI plays it, quieter the further it is from the hero */
+  onSfx: ((name: string, x?: number, z?: number) => void) | null = null;
   /**
    * Defeat: the witch swoops in beside the hero and gloats. Hero on the left of the screen, witch on
    * the right, both facing the camera; the camera frames the two of them (App floats the text between).
@@ -838,6 +840,11 @@ export class World {
     const set = (s: typeof w.state) => {
       if (w.state === 'gloat' && s !== 'gloat') return;
       if (w.state === 'sleep' && s === 'wake') w.pos.copy(w.home);
+      if (s !== w.state) {
+        if (s === 'wake') this.onSfx?.('witchWake', w.pos.x, w.pos.y);
+        else if (s === 'steal') this.onSfx?.('steal');
+        else if (s === 'gloat') this.onSfx?.('witchLaugh', w.pos.x, w.pos.y);
+      }
       w.state = s; w.t = 0;
     };
     const moveTo = (tx: number, tz: number, speed: number) => {
@@ -858,6 +865,7 @@ export class World {
     w.meleeT = Math.max(0, w.meleeT - dt);
     switch (w.state) {
       case 'sleep':
+        if (Math.floor(w.t / 2.6) !== Math.floor((w.t - dt) / 2.6)) this.onSfx?.('snore', w.pos.x, w.pos.y);
         slump = 1; zzz = 1; hover = 0;
         w.timer -= dt;
         if (canAct && heroD < WAKE_NEAR) { w.startled = true; set('wake'); }
@@ -928,6 +936,7 @@ export class World {
         w.act = move;
         hover = 0.9 + Math.sin(t * 2.4) * 0.12;
         if (move === 0) { // cackle: quick bobbing laugh, shoulders shaking
+          if (k < dt / MOVE) this.onSfx?.('witchLaugh', w.pos.x, w.pos.y);
           hover += Math.abs(Math.sin(k * Math.PI * 7)) * 0.18;
           w.body.rotation.z = Math.sin(t * 28) * 0.05 * (1 - k);
         } else if (move === 1) { // staff flourish: rears back, then a burst of pink sparkles
@@ -1161,6 +1170,7 @@ export class World {
    * it, snap the camera there (hidden behind the UI's iris wipe) and burst sparkles.
    */
   travelTo(dest: 'house' | 'shop') {
+    this.onSfx?.('poof');
     let x: number, z: number, bx: number, bz: number;
     if (dest === 'house' && this.houseDoor) {
       const door = this.doorWorldPoint(), n = this.doorNormal();
@@ -1219,6 +1229,7 @@ export class World {
     this.scene.add(g);
     this.bolts.push({ obj: g, vel, life: 2.4, trailT: 0 });
     this.puff(from.x, from.y - 0.4, from.z, '#FF6FC8'); // muzzle sparkle at the staff
+    this.onSfx?.('bolt', from.x, from.z);
   }
   private updateBolts(dt: number) {
     if (!this.bolts.length) return;
@@ -1242,6 +1253,7 @@ export class World {
       const ground = p.y <= this.heightAt(p.x, p.z) + 0.1;
       if (hit || ground || b.life <= 0) {
         this.lavaSplash(p.x, Math.max(this.heightAt(p.x, p.z), p.y - 0.5), p.z, hit);
+        this.onSfx?.('boom', p.x, p.z);
         if (hit) this.onHeroHit?.(15);
         this.scene.remove(b.obj);
         return false;
@@ -1557,6 +1569,7 @@ export class World {
   async enterHouse() {
     if (this.houseBusy || this.insideHouse || !this.houseRoot) return;
     this.inputBeforeHouse = this.input.enabled; this.input.setEnabled(false);
+    this.onSfx?.('door');
     this.hero.setOpacity(0);
     this.insideHouse = true; this.onHouseState?.(true);
   }
@@ -1572,6 +1585,7 @@ export class World {
     if (this.houseBusy || !this.insideHouse || !this.houseRoot) return;
     const door = this.doorWorldPoint(), n = this.doorNormal();
     this.hero.place(door.x + n.x * 1.7, door.z + n.z * 1.7, Math.atan2(n.x, n.z)); this.hero.setOpacity(1);
+    this.onSfx?.('door');
     this.insideHouse = false; this.input.setEnabled(this.inputBeforeHouse); this.onHouseState?.(false);
   }
   /** Soft local occlusion anchors vegetation and stones without a full-screen pass. */
