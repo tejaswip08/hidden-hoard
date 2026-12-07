@@ -15,11 +15,22 @@ const pz = (z: number) => (z + ROUND) * K;
 /** a tiny red-capped healing mushroom marker */
 function drawMushroom(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, rot = 0) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-  ctx.lineWidth = r * 0.28; ctx.strokeStyle = '#2A1430';
-  ctx.beginPath(); ctx.roundRect(-r * 0.32, -r * 0.05, r * 0.64, r * 0.85, r * 0.2); ctx.fillStyle = '#FFF4E0'; ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(0, -r * 0.05, r, r * 0.78, 0, Math.PI, 0); ctx.closePath(); ctx.fillStyle = '#E8384F'; ctx.fill(); ctx.stroke();
+  // soft green healing glow
+  const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 1.5);
+  glow.addColorStop(0, 'rgba(140, 255, 170, 0.55)'); glow.addColorStop(1, 'rgba(140, 255, 170, 0)');
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 0, r * 1.5, 0, Math.PI * 2); ctx.fill();
+  ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1, r * 0.2); ctx.strokeStyle = '#2A1430';
+  // stem
+  ctx.beginPath(); ctx.moveTo(-r * 0.28, r * 0.05); ctx.quadraticCurveTo(-r * 0.32, r * 0.7, -r * 0.18, r * 0.75); ctx.lineTo(r * 0.18, r * 0.75); ctx.quadraticCurveTo(r * 0.32, r * 0.7, r * 0.28, r * 0.05); ctx.closePath();
+  ctx.fillStyle = '#FFF1DC'; ctx.fill(); ctx.stroke();
+  // domed cap with a gradient
+  const cap = ctx.createLinearGradient(0, -r * 0.8, 0, r * 0.1);
+  cap.addColorStop(0, '#FF6B7F'); cap.addColorStop(1, '#C8243D');
+  ctx.beginPath(); ctx.moveTo(-r * 0.85, r * 0.1); ctx.bezierCurveTo(-r * 0.85, -r * 0.95, r * 0.85, -r * 0.95, r * 0.85, r * 0.1); ctx.closePath();
+  ctx.fillStyle = cap; ctx.fill(); ctx.stroke();
+  // spots and a shine
   ctx.fillStyle = '#FFFFFF';
-  for (const [dx, dy, d] of [[-0.45, -0.35, 0.17], [0.15, -0.6, 0.15], [0.5, -0.25, 0.13]]) { ctx.beginPath(); ctx.arc(dx * r, dy * r, d * r, 0, Math.PI * 2); ctx.fill(); }
+  for (const [dx, dy, d] of [[-0.38, -0.22, 0.13], [0.12, -0.5, 0.11], [0.45, -0.12, 0.09]]) { ctx.beginPath(); ctx.arc(dx * r, dy * r, d * r, 0, Math.PI * 2); ctx.fill(); }
   ctx.restore();
 }
 
@@ -214,7 +225,7 @@ export const Minimap = ({ world, visible }: { world: React.RefObject<World | nul
         drawBadge(ctx, px(pose.x) + dx, pz(pose.z) + dz, 10 * dpr / s, pl.key, pl.fill, -World.CAM_YAW);
       }
       // healing mushrooms still in the forest
-      for (const [mx, mz] of world.current?.mushroomPositions() ?? []) drawMushroom(ctx, px(mx), pz(mz), 4.6 * K, -World.CAM_YAW);
+      for (const [mx, mz] of world.current?.mushroomPositions() ?? []) drawMushroom(ctx, px(mx), pz(mz), 3.4 * K, -World.CAM_YAW);
       // Gold Sense potion: every remaining coin/jewel shows as a gold dot
       const wnow = world.current;
       if (wnow?.effect && wnow.effect.potion === 'goldsense' && performance.now() < wnow.effect.until) {
@@ -291,7 +302,7 @@ const BigMap = ({ world, st, onClose }: { world: React.RefObject<World | null>; 
         ctx.beginPath(); ctx.moveTo(x - q * 0.45, y - q * 0.45); ctx.lineTo(x + q * 0.45, y + q * 0.45); ctx.moveTo(x + q * 0.45, y - q * 0.45); ctx.lineTo(x - q * 0.45, y + q * 0.45);
         ctx.stroke(); ctx.globalAlpha = 1;
       }
-      for (const [mx, mz] of world.current?.mushroomPositions() ?? []) { const [x, y] = toScreen(mx, mz); drawMushroom(ctx, x, y, 10 * dpr); }
+      for (const [mx, mz] of world.current?.mushroomPositions() ?? []) { const [x, y] = toScreen(mx, mz); drawMushroom(ctx, x, y, 8 * dpr); }
       const r = 13 * dpr;
       ctx.font = `700 ${13 * dpr}px Fredoka, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       for (const pl of PLACES) {

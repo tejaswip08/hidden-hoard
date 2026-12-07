@@ -419,12 +419,6 @@ export const App = () => {
 
       {phase === 'hunting' && t && (
         <>
-          <header className="hud">
-            <div className="pill target" aria-label={`Objective: find the ${t.name}`}>
-              <TreasureArt glyph={t.glyph} palette={t.palette} size={30} />
-              <span className="target-text"><small>Find today’s treasure</small><b>{t.name}</b></span>
-            </div>
-          </header>
           {!insideHouse && <button className={`btn primary search ${near !== null ? 'ready' : ''}`} onClick={search} disabled={busy}>
             {Icon.spade}
             <span>{near !== null ? 'Dig here!' : 'Dig'}</span>
@@ -559,8 +553,19 @@ export const App = () => {
       )}
 
       {CONFIG.showFps && <Fps />}
-      {(phase === 'hunting' || phase === 'done' || phase === 'dead') && !insideHouse && (
-        <button className="lb-open" onClick={() => setLbOpen(true)} aria-label="Open the leaderboard"><span className="lb-cup" aria-hidden="true">🏆</span>Leaderboard</button>
+      {/* top-right stack: today's objective, then the leaderboard button below it (never overlapping) */}
+      {(phase === 'hunting' || phase === 'done' || phase === 'dead') && (
+        <div className="top-right">
+          {phase === 'hunting' && t && (
+            <header className="hud">
+              <div className="pill target" aria-label={`Objective: find the ${t.name}`}>
+                <TreasureArt glyph={t.glyph} palette={t.palette} size={30} />
+                <span className="target-text"><small>Find today’s treasure</small><b>{t.name}</b></span>
+              </div>
+            </header>
+          )}
+          {!insideHouse && <button className="lb-open" onClick={() => setLbOpen(true)} aria-label="Open the leaderboard"><span className="lb-cup" aria-hidden="true">🏆</span>Leaderboard</button>}
+        </div>
       )}
       {lbOpen && <Leaderboard me={data?.username ?? ''} onClose={() => setLbOpen(false)} />}
       <Minimap world={worldRef} visible={phase === 'hunting' || phase === 'done' || phase === 'dead'} />

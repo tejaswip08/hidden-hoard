@@ -1094,3 +1094,22 @@ button.ps-dot.on { opacity: 1; transform: translateY(-1px) scale(1.06); box-shad
 .promo-chips { display: flex; gap: 1em; margin: 0.4em 0 0; }
 .promo-chips span { padding: 0.45em 1.1em; border-radius: 99px; font-size: 1.7em; font-weight: 700; background: rgba(16, 10, 30, 0.75); border: 1px solid rgba(255, 214, 140, 0.5); }
 .locked-play { margin-top: 14px; width: 100%; }
+/* DEV subreddit banner + icon */
+.bn { position: fixed; inset: 0; background-size: cover; background-position: center 55%; display: flex; align-items: center; justify-content: center; gap: 70px; overflow: hidden; }
+.bn-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 45% 85% at 50% 50%, rgba(20,10,35,.7), rgba(20,10,35,.15) 70%), linear-gradient(90deg, rgba(20,10,35,.35), transparent 30%, transparent 70%, rgba(20,10,35,.35)); }
+.bn-mid { position: relative; width: 560px; text-align: center; }
+.bn-tag { margin: 2px 0 0; font: 600 22px 'Fredoka', system-ui; color: #FFF1DC; text-shadow: 0 2px 6px #000; }
+.bn-tag b { color: #FFD75E; }
+.bn-items { position: relative; display: flex; gap: 26px; }
+.bn .promo-ring { width: 120px; height: 120px; }
+.ic { position: fixed; inset: 0; background-size: 300%; background-position: 50% 60%; display: grid; place-items: center; }
+.ic::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,190,60,.55), rgba(25,12,40,.75) 65%); }
+.ic-gem { position: relative; width: 80%; height: 80%; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+.bn, .ic { font-size: 16px; }
+/* top-right stack: objective then leaderboard, laid out together so they never overlap */
+.top-right { position: absolute; top: 10px; right: 10px; z-index: 5; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; max-width: min(300px, calc(100% - 20px)); pointer-events: none; }
+.top-right > * { pointer-events: auto; }
+.top-right .hud { position: static; transform: none; width: auto; max-width: 100%; }
+.top-right .lb-open { position: static; }
+/* when the status bar is too wide to share the top row, the stack starts just below it */
+@media (max-width: 899px) { .top-right { top: 66px; } }

@@ -125,6 +125,8 @@ export class Hero {
     const now = performance.now();
     if (this.override && now > this.override.until) this.override = null;
     let mag = Math.min(1, Math.hypot(input.x, input.y));
+    // cheer/sad are held poses: walking away ends them (search still locks movement)
+    if (this.override && mag >= 0.12 && (this.override.anim === 'sad' || this.override.anim === 'cheer')) this.override = null;
     if (this.override) mag = 0;
     const run = input.run || mag > 0.8;
     const bank = crossingAt(this.x, this.z) ? 1 : waterField(this.x, this.z);
