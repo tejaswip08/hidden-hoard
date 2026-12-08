@@ -1,4 +1,5 @@
 import { CONFIG } from '../../shared/config';
+import './HowToPlay.css';
 
 const SEEN_KEY = 'hh_rules_seen';
 export const rulesSeen = () => { try { return localStorage.getItem(SEEN_KEY) === '1'; } catch { return false; } };
@@ -37,8 +38,8 @@ export function HowToPlay({ onClose, onStart }: { onClose: () => void; onStart?:
           {rules.map(([icon, text]) => <li key={text}><span aria-hidden="true">{icon}</span><span>{text}</span></li>)}
         </ul>
         {onStart
-          ? <button className="btn primary big htp-go" onClick={start}>Got it, start the hunt!</button>
-          : <button className="btn primary big htp-go" onClick={close}>Got it</button>}
+          ? <button className="htp-go" onClick={start}>Got it, start the hunt!</button>
+          : <button className="htp-go" onClick={close}>Got it</button>}
       </section>
     </div>
   );

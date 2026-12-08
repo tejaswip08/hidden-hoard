@@ -12,6 +12,7 @@ import '@fontsource/fredoka/700.css';
 import './splash.css';
 import { TreasureArt } from './ui/TreasureArt';
 import { Logo as HHLogo } from './ui/Logo';
+import { HowToPlay } from './ui/HowToPlay';
 import type { InitResponse } from '../shared/api';
 
 type Locked = { status: 'locked'; postDay: string; todayUrl?: string };
@@ -54,6 +55,7 @@ function Logo() {
 function Splash() {
   const [d, setD] = useState<InitResponse | Locked | null>(null);
   const [err, setErr] = useState(false);
+  const [rules, setRules] = useState(false);
   const [loadedAt] = useState(Date.now());
   const [, tick] = useState(0);
   useEffect(() => { fetch('/api/init').then((r) => r.json()).then(setD).catch(() => setErr(true)); }, []);
@@ -108,6 +110,8 @@ function Splash() {
         <span>🔥 <b>{g.streak}</b>-day streak</span>
         <span>⏳ new treasure in <b>{fmt(left)}</b></span>
       </div>
+      {!over && <button className="sp-rules" onClick={() => setRules(true)}>📜 Rules</button>}
+      {rules && <HowToPlay onClose={() => setRules(false)} />}
     </Scene>
   );
 }
