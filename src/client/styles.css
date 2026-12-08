@@ -1132,3 +1132,18 @@ button.ps-dot.on { opacity: 1; transform: translateY(-1px) scale(1.06); box-shad
 .mute-btn.off { background: linear-gradient(180deg, #E9E3F2, #BDB3CF 60%, #9C90B3); box-shadow: 0 4px 0 var(--ink); }
 .spk-waves { transform-origin: 24px 20px; animation: spk-pulse 1.4s ease-in-out infinite; }
 @keyframes spk-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.12); opacity: 0.75; } }
+
+/* ───────── How to play dialog ───────── */
+.htp-link { margin: 8px auto 0; display: block; background: none; border: 0; font: inherit; font-size: 14px; font-weight: 700; color: #6B4FA8; text-decoration: underline; cursor: pointer; }
+.htp-shade { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 12px; background: rgba(14, 9, 32, 0.6); }
+.htp-card { position: relative; width: min(460px, 100%); max-height: calc(100% - 8px); overflow: auto; background: var(--cream); border: 3px solid var(--ink);
+  border-radius: 22px; box-shadow: 0 6px 0 var(--ink); padding: 18px 18px 16px; text-align: left; }
+.htp-card h2 { margin: 0 0 10px; font-size: 24px; text-align: center; }
+.htp-card h3 { margin: 14px 0 8px; font-size: 17px; }
+.htp-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--ink); background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.htp-steps, .htp-rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.htp-steps li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.htp-steps b { display: block; color: var(--ink); font-size: 15px; }
+.htp-ico { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px; background: #FFE9B8; border: 2px solid var(--ink); font-size: 18px; }
+.htp-rules li { display: flex; gap: 8px; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+.htp-go { width: 100%; margin-top: 14px; }

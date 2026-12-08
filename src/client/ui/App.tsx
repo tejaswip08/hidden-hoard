@@ -24,6 +24,7 @@ import { Minimap } from './Minimap';
 import { Leaderboard } from './Leaderboard';
 import { initSfx, play, setMuted, isMuted, onMuteChange, setDayPhase as sfxPhase, setTense, setIndoors, type Sfx } from '../sfx';
 import { SpeakerIcon } from './SpeakerIcon';
+import { HowToPlay, rulesSeen } from './HowToPlay';
 
 type Phase = 'loading' | 'briefing' | 'hunting' | 'result' | 'travel' | 'done' | 'dead' | 'error';
 
@@ -282,6 +283,7 @@ export const App = () => {
     if (CONFIG.lives - h.searchesLeft > 0) void api.hint().then((r) => w.setHints(r.hints));
   }, [data]);
 
+  const [htp, setHtp] = useState<null | 'info' | 'start'>(null);
   const start = async () => {
     setBusy(true);
     try {
@@ -446,7 +448,8 @@ export const App = () => {
           <TreasureCard t={t} size="compact" />
           <p className="rules"><b>{CONFIG.searches} free digs</b> · <b>{CONFIG.glowingSpots} glowing spots</b> · only one hides the treasure</p>
           <p className="howto">Drag anywhere to walk. Stand by a <span className="dot" /> glowing spot and tap <b>Dig</b>.</p>
-          <button className="btn primary big" onClick={start} disabled={busy}>Start hunt</button>
+          <button className="btn primary big" onClick={() => (rulesSeen() ? start() : setHtp('start'))} disabled={busy}>Start hunt</button>
+          <button className="htp-link" onClick={() => setHtp('info')}>❓ How to play &amp; rules</button>
           <p className="meta">
             <span>{Icon.flame} {data!.streak}-day streak</span>
             <span>{Icon.gem} {gems}</span>
@@ -608,6 +611,7 @@ export const App = () => {
           </div>
         </div>
       )}
+      {htp && <HowToPlay onClose={() => setHtp(null)} onStart={htp === 'start' ? () => { setHtp(null); start(); } : undefined} />}
       {lbOpen && <Leaderboard me={data?.username ?? ''} onClose={() => setLbOpen(false)} />}
       <Minimap world={worldRef} visible={phase === 'hunting' || phase === 'done' || phase === 'dead'} />
 
