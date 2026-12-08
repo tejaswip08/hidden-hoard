@@ -1112,7 +1112,17 @@ button.ps-dot.on { opacity: 1; transform: translateY(-1px) scale(1.06); box-shad
 .top-right .hud { position: static; transform: none; width: auto; max-width: 100%; }
 .top-right .lb-open { position: static; }
 /* when the status bar is too wide to share the top row, the stack starts just below it */
-@media (max-width: 899px) { .top-right { top: 66px; } }
+/* narrow screens: stay in the top-right corner beside the status bar, compacted (no label, icon-only leaderboard) */
+@media (max-width: 899px) {
+  .top-right { top: 10px; max-width: max(150px, calc(100% - 470px)); gap: 8px; }
+  .top-right .target-text small { display: none; }
+  .top-right .pill.target { min-height: 40px; padding: 0 10px; }
+  .top-right .target-text b { font-size: 14px; }
+  .top-right .lb-word { display: none; }
+  .top-right .lb-open { width: 44px; height: 40px; padding: 0; justify-content: center; }
+}
+/* too narrow to sit beside the status bar: drop below it */
+@media (max-width: 639px) { .top-right { top: 66px; max-width: calc(100% - 20px); } }
 
 /* sound toggle beside the leaderboard button */
 .tr-row { display: flex; gap: 8px; align-items: center; }

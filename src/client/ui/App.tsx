@@ -604,7 +604,7 @@ export const App = () => {
           )}
           <div className="tr-row">
           <button className={`mute-btn${muted ? ' off' : ''}`} onClick={() => setMuted(!muted)} aria-label={muted ? 'Turn sound on' : 'Mute sound'} title={muted ? 'Sound off' : 'Sound on'}><SpeakerIcon muted={muted} /></button>
-          {!insideHouse && <button className="lb-open" onClick={() => setLbOpen(true)} aria-label="Open the leaderboard"><span className="lb-cup" aria-hidden="true">🏆</span>Leaderboard</button>}
+          {!insideHouse && <button className="lb-open" onClick={() => setLbOpen(true)} aria-label="Open the leaderboard"><span className="lb-cup" aria-hidden="true">🏆</span><span className="lb-word">Leaderboard</span></button>}
           </div>
         </div>
       )}
